@@ -1,0 +1,27 @@
+{
+  "vars": {
+    "a": 2,
+    "b": 3,
+    "c": 4,
+    "d": 5,
+    "e": 6
+  },
+  "convert": [
+    { "id": "convertBasic", "expr": "a+b", "expected": "ab+" },
+    { "id": "convertPrecedence", "expr": "a+b*c", "expected": "abc*+" },
+    { "id": "convertParentheses", "expr": "(a+b)*c", "expected": "ab+c*" },
+    { "id": "convertNested", "expr": "((a+b)*(c-d))", "expected": "ab+cd-*" },
+    { "id": "convertExponent", "expr": "a^b*c", "expected": "ab^c*" },
+    { "id": "convertExponentRightAssoc", "expr": "a^b^c", "expected": "abc^^" },
+    { "id": "convertInstructor1", "expr": "a+b-c*d/e^(a^b*c/d-e+a)/b", "expected": "ab+cd*eab^c*d/e-a+^/b/-" },
+    { "id": "convertInstructor2", "expr": "h*i/(a-b+c+d*e/f^g)*j^(k*l/n+m^o)", "expected": "hi*ab-c+de*fg^/+/jkl*n/mo^+^*" }
+  ],
+  "eval": [
+    { "id": "evalBasic", "expr": "ab+", "expected": "5" },
+    { "id": "evalLetters1", "expr": "ac*a/ed-aa+*ea/-^ba**aa+/e/", "expected": "1" },
+    { "id": "evalLetters2", "expr": "ab+cd-*", "expected": "-5" },
+    { "id": "evalWhitespace", "expr": " a c * a / e d - a a + * e a / - ^ b a * * a a + / e / ", "expected": "1" },
+    { "id": "evalExponent", "expr": "ab^", "expected": "8" },
+    { "id": "evalComposite", "expr": "ab+c*de/-", "expected": "20" }
+  ]
+}
