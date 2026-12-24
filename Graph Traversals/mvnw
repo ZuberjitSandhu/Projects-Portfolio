@@ -1,0 +1,77 @@
+#!/usr/bin/env sh
+# Lightweight Maven wrapper for CS 2400.
+# Downloads Maven on first run, then reuses the cached copy.
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PROJECT_DIR="$SCRIPT_DIR"
+PROPS_FILE="$PROJECT_DIR/.mvn/wrapper/maven-wrapper.properties"
+DEFAULT_URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.14/apache-maven-3.9.14-bin.zip"
+
+distributionUrl="$DEFAULT_URL"
+if [ -r "$PROPS_FILE" ]; then
+  value=$(grep '^distributionUrl=' "$PROPS_FILE" | tail -n 1 | cut -d= -f2- || true)
+  if [ -n "${value:-}" ]; then
+    distributionUrl="$value"
+  fi
+fi
+
+archiveName=$(basename "$distributionUrl")
+mavenDir=$(printf '%s' "$archiveName" | sed 's/-bin\.zip$//')
+cacheRoot="${MVNW_CACHE_DIR:-$HOME/.m2/wrapper/dists/$mavenDir}"
+mvnCmd="$cacheRoot/$mavenDir/bin/mvn"
+
+download_file() {
+  url=$1
+  out=$2
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$url" -o "$out"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -qO "$out" "$url"
+  else
+    echo "ERROR: Need curl or wget to download Maven." >&2
+    exit 1
+  fi
+}
+
+extract_zip() {
+  zip_path=$1
+  dest_dir=$2
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -q -o "$zip_path" -d "$dest_dir"
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 - "$zip_path" "$dest_dir" <<'PYZIP'
+import sys, zipfile, pathlib
+zip_path = pathlib.Path(sys.argv[1])
+dest = pathlib.Path(sys.argv[2])
+dest.mkdir(parents=True, exist_ok=True)
+with zipfile.ZipFile(zip_path) as zf:
+    zf.extractall(dest)
+PYZIP
+  elif command -v python >/dev/null 2>&1; then
+    python - "$zip_path" "$dest_dir" <<'PYZIP'
+import sys, zipfile, pathlib
+zip_path = pathlib.Path(sys.argv[1])
+dest = pathlib.Path(sys.argv[2])
+dest.mkdir(parents=True, exist_ok=True)
+with zipfile.ZipFile(zip_path) as zf:
+    zf.extractall(dest)
+PYZIP
+  else
+    echo "ERROR: Need unzip, python3, or python to extract Maven." >&2
+    exit 1
+  fi
+}
+
+if [ ! -x "$mvnCmd" ]; then
+  mkdir -p "$cacheRoot"
+  tmpdir=$(mktemp -d "${TMPDIR:-/tmp}/mvnw.XXXXXX")
+  cleanup() { rm -rf "$tmpdir"; }
+  trap cleanup EXIT INT TERM
+  zipPath="$tmpdir/$archiveName"
+  echo "Downloading Maven from $distributionUrl" >&2
+  download_file "$distributionUrl" "$zipPath"
+  extract_zip "$zipPath" "$cacheRoot"
+fi
+
+exec "$mvnCmd" "$@"

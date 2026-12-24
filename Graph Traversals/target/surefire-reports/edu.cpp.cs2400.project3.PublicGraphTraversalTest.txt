@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: edu.cpp.cs2400.project3.PublicGraphTraversalTest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in edu.cpp.cs2400.project3.PublicGraphTraversalTest
