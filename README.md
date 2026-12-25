@@ -16,6 +16,7 @@ This portfolio showcases my technical projects, programming experience, and indi
 Developed a directed graph system supporting iterative breadth-first search (BFS), depth-first search (DFS), and traversal-tree generation.
 
 ### Key Achievements
+- Developed the JUnit test suite and command-line demo for a 2-person project. My partner, Jaylen, implemented the BFS, DFS, and traversal-tree methods.
 - Collaborated in a 2-member team to develop 4 graph traversal algorithms across 9 vertices and 13 directed edges.
 - Utilized 3 core data structures: linked lists, stacks, and queues.
 - Developed 8 JUnit tests with 48 assertions to validate traversal accuracy, cycle handling, disconnected vertices, and invalid inputs.
@@ -30,6 +31,7 @@ Developed a directed graph system supporting iterative breadth-first search (BFS
 Developed a stack-based calculator that converts infix expressions to postfix notation and evaluates mathematical expressions using integer arithmetic.
 
 ### Key Achievements
+- Developed the infix-to-postfix conversion algorithm and added 2 JUnit tests. My partner, Jaylen, implemented postfix evaluation and the first 6 tests.
 - Collaborated in a 2-member team to develop 2 stack-based algorithms.
 - Supported 5 mathematical operators and 26 infix operands.
 - Implemented O(n) infix-to-postfix conversion using linked stacks.
